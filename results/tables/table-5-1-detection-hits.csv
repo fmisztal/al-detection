@@ -1,0 +1,5 @@
+dataset,confidence_bin,images,detections,hits,hit_rate
+KITTI,0.1-0.3,2000,8345,2820,0.338
+KITTI,>=0.3,2000,9792,8022,0.819
+BDD100K,0.1-0.3,2000,24671,6686,0.271
+BDD100K,>=0.3,2000,18115,13513,0.746

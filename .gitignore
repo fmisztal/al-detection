@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+datasets/
+checkpoints/
+embeddings/
+runs/
+*.pt
+*.zip
+*.npy

@@ -1,0 +1,55 @@
+attribute,part,value,images,percent
+timeofday,subset,daytime,10430,52.1
+timeofday,subset,night,8107,40.5
+timeofday,subset,dawn/dusk,1427,7.1
+timeofday,subset,undefined,36,0.2
+timeofday,test,daytime,1049,52.5
+timeofday,test,night,807,40.4
+timeofday,test,dawn/dusk,139,7.0
+timeofday,test,undefined,5,0.2
+timeofday,full_train,daytime,36728,52.6
+timeofday,full_train,night,27971,40.0
+timeofday,full_train,dawn/dusk,5027,7.2
+timeofday,full_train,undefined,137,0.2
+weather,subset,clear,10781,53.9
+weather,subset,overcast,2478,12.4
+weather,subset,undefined,2326,11.6
+weather,subset,snowy,1551,7.8
+weather,subset,rainy,1439,7.2
+weather,subset,partly cloudy,1390,7.0
+weather,subset,foggy,35,0.2
+weather,test,clear,1057,52.9
+weather,test,overcast,249,12.4
+weather,test,undefined,228,11.4
+weather,test,partly cloudy,164,8.2
+weather,test,rainy,152,7.6
+weather,test,snowy,142,7.1
+weather,test,foggy,8,0.4
+weather,full_train,clear,37344,53.5
+weather,full_train,overcast,8770,12.6
+weather,full_train,undefined,8119,11.6
+weather,full_train,snowy,5549,7.9
+weather,full_train,rainy,5070,7.3
+weather,full_train,partly cloudy,4881,7.0
+weather,full_train,foggy,130,0.2
+scene,subset,city street,12472,62.4
+scene,subset,highway,4950,24.8
+scene,subset,residential,2295,11.5
+scene,subset,parking lot,122,0.6
+scene,subset,undefined,118,0.6
+scene,subset,tunnel,32,0.2
+scene,subset,gas stations,11,0.1
+scene,test,city street,1244,62.2
+scene,test,highway,508,25.4
+scene,test,residential,219,10.9
+scene,test,parking lot,13,0.7
+scene,test,undefined,12,0.6
+scene,test,tunnel,2,0.1
+scene,test,gas stations,2,0.1
+scene,full_train,city street,43516,62.3
+scene,full_train,highway,17379,24.9
+scene,full_train,residential,8074,11.6
+scene,full_train,parking lot,377,0.5
+scene,full_train,undefined,361,0.5
+scene,full_train,tunnel,129,0.2
+scene,full_train,gas stations,27,0.0
