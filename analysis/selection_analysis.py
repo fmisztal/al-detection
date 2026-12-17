@@ -164,7 +164,7 @@ def main():
             a = np.trapezoid(np.interp(grid, b, m), grid)
             k = next((i for i in range(25) if m[i] >= thr), None)
             box_rows.append([ds, NAMES[s], int(b[1]), int(b[7]), int(b[24]),
-                             f"{b[7] / 7 / (len(D.labeled(s, 7)) - len(D.labeled(s, 0))) * 7:.2f}",
+                             f"{(b[7] - b[0]) / (len(D.labeled(s, 7)) - len(D.labeled(s, 0))):.2f}",
                              f"{100 * (a / base - 1):+.1f}", "-" if k is None else int(b[k])])
         print(f"  AULC in boxes over {lo:.0f}-{hi:.0f} boxes; box threshold {thr}")
 
