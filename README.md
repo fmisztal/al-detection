@@ -134,6 +134,27 @@ python analysis/measure_feature_drift.py   # results/feature_drift
 The output goes to `results/tables` and `results/figures` in English. With `--lang pl`, the scripts write the
 Polish file names, headers and labels of the thesis, and those files are byte-identical to the ones in the thesis.
 
+The number in a table file name is the chapter and the order in which the script writes it, not the number of the
+table in the thesis:
+
+| File | In the thesis |
+|---|---|
+| `table-5-1-detection-hits.csv` | table 5.1 |
+| `table-6-1-counts.csv` | table 6.2 |
+| `table-6-2-bdd-attributes.csv` | numbers in section 6.1 (BDD100K time of day and scene type) |
+| `table-7-1-aulc.csv` | table 7.1 |
+| `table-7-2-budget.csv` | table 7.3 |
+| `table-7-3-overlap.csv` | table 7.2 |
+| `table-7-4-classes.csv` | table 7.5 |
+| `table-7-5-external.csv` | table 7.4 |
+| `table-7-6-protocols.csv` | table 7.6 |
+| `table-8-1-selection-composition.csv` | appendix table 2.1 and figure 8.3 |
+| `table-8-2-boxes.csv` | table 8.3 |
+| `table-8-3-coverage.csv` | table 8.1 |
+| `table-8-4-g-norm.csv` | table 8.2 |
+| `table-8-5-tram.csv` | figure 8.4 |
+| `table-8-6-argoverse.csv` | table 8.4 |
+
 ### The experiment
 
 ```
@@ -217,8 +238,8 @@ predictor after registering the hook. It also raises an error on missing or zero
 
 ## Checkpoints and features
 
-The checkpoints of the main experiment and the per-image features are attached to the GitHub release of this
-repository. They are not stored in git.
+The checkpoints of the main experiment and the per-image features are attached to the GitHub release `v1.0` of this
+repository and are valid for later versions as well. They are not stored in git.
 
 - `checkpoints.zip`:
   - loop 24 of every strategy and dataset;

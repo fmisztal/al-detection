@@ -10,7 +10,12 @@ Hit: the detection has IoU >= 0.5 with at least one ground-truth box of the same
 this measures the share of detections lying on a real object, not precision in the mAP sense).
 Confidence bins: [0.1, 0.3) and [0.3, 1].
 
-Output: table-5-1 in results/tables (or --tables) and a printed summary. Needs a GPU-capable Ultralytics install.
+Ultralytics version: the thesis table was computed with 8.4.228, the version of the main experiment (the version
+the strategies ran with). The detections depend on the version: with the same weights, 8.4.14 returns about 60% more
+detections in [0.1, 0.3) and gives other hit rates. The script therefore refuses another version unless
+--any-ultralytics is given. The device does not matter (CPU and GPU give the same counts).
+
+Output: table-5-1 in results/tables (or --tables) and a printed summary.
 
   python analysis/detection_precision.py --datasets <dir> --checkpoints <dir> [--lang pl]
 """
@@ -80,6 +85,15 @@ if __name__ == "__main__":
     p = C.add_common_args(argparse.ArgumentParser(description=__doc__))
     p.add_argument("--checkpoints", type=Path, default=C.REPO / "checkpoints",
                    help="directory with the main-experiment checkpoints (default ./checkpoints)")
+    p.add_argument("--any-ultralytics", action="store_true",
+                   help="allow an Ultralytics version other than the one of the main experiment")
     args = p.parse_args()
     C.apply_common_args(args)
+    import sys
+    import ultralytics
+    sys.path.insert(0, str(C.REPO))
+    from al_detection import config
+    if ultralytics.__version__ != config.REQUIRED_ULTRALYTICS and not args.any_ultralytics:
+        raise SystemExit(f"Ultralytics {ultralytics.__version__} installed, table 5.1 was computed with "
+                         f"{config.REQUIRED_ULTRALYTICS} (or pass --any-ultralytics)")
     main(args.checkpoints)

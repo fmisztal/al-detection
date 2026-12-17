@@ -132,6 +132,8 @@ def fig_step_size():
                 for step, rows, ls, mk in [("3%", data[st][0], "-", None), ("10%", data[st][1], "--", "o")]:
                     xs, ys = C.curve(rows, "no_tram" if no_tram else "mAP50_All")
                     means[(step, st)] = C.mean_map(xs, ys, x_end)
+                    print(f"  {ds} {st}, {L('step')} {step}, mean {'mAP50*' if no_tram else 'mAP50'} "
+                          f"({xs[0]}-{x_end} images): {means[(step, st)]:.6f}")
                     ax.plot(xs, ys, color=c, linestyle=ls, marker=mk, markersize=3.5,
                             linewidth=1.5, alpha=0.95 if step == "10%" else 0.75,
                             label=f"{SHORT[st]}, {L('step')} {step}")
